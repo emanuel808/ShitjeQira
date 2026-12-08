@@ -50,10 +50,10 @@ small.note{color:#66788a}
 .adminrow{border:1px solid #dce3ea;padding:13px;border-radius:10px;margin:10px 0}
 .adminrow button{margin:5px 4px 0 0}
 .status{font-weight:bold;font-size:13px}
-footer{text-align:center;padding:28px;background:#173b59;color:white;margin-top:35px}
-#message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+#message{padding:12px;border-radius:8px;margin:12px 0;display:none;overflow-wrap:anywhere}
 .success{background:#e0f5e8;color:#176638}
 .error{background:#ffe5e5;color:#a32020}
+footer{text-align:center;padding:28px;background:#173b59;color:white;margin-top:35px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:26px}}
 </style>
@@ -146,10 +146,8 @@ footer{text-align:center;padding:28px;background:#173b59;color:white;margin-top:
         <div class="field">
           <label>Gjendja *</label>
           <select name="item_condition" required>
-            <option value="E re">E re</option>
-            <option value="E përdorur">E përdorur</option>
-            <option value="Si e re">Si e re</option>
-            <option value="Nuk aplikohet">Nuk aplikohet</option>
+            <option value="e_re">E re</option>
+            <option value="e_perdorur">E përdorur</option>
           </select>
         </div>
 
