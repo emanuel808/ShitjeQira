@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ShitjeQira - Platforma shqiptare për shitje dhe qira të shtëpive, makinave, mobilieve dhe produkteve të tjera.">
+<meta name="robots" content="index, follow">
+<title>ShitjeQira – Shit, bli dhe jep me qira</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#172b42}
+header{background:#173b59;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#f4ad43}
+button{border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+.publish{background:#f4ad43;color:#173b59}
+.hero{text-align:center;padding:55px 18px;background:#173b59;color:white}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#dce7ef}
+.search{max-width:700px;margin:25px auto 0;display:flex;background:white;padding:7px;border-radius:10px;gap:6px}
+.search input{flex:1;min-width:0;border:0;padding:12px;font-size:15px;outline:none}
+.search button{background:#f4ad43;color:#173b59}
+main{max-width:1100px;margin:auto;padding:25px 16px}
+h2{font-size:22px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.category{background:white;border-radius:12px;padding:20px 8px;text-align:center;box-shadow:0 2px 8px #00000009}
+.category .emoji{font-size:30px}
+.category strong{display:block;margin-top:8px;font-size:14px}
+.empty{text-align:center;background:white;border-radius:12px;padding:35px 15px;color:#66788a}
+footer{text-align:center;padding:30px;background:#173b59;color:white;margin-top:35px}
+@media(min-width:650px){.categories{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:400px){.hero h1{font-size:27px}.search button{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Shitje<span>Qira</span></div>
+  <button class="publish" onclick="location.href='#publiko'">+ Publiko falas</button>
+</header>
+
+<section class="hero">
+  <h1>Gjej. Shit. Jep me qira.</h1>
+  <p>Gjithçka që kërkon, në një vend.</p>
+  <div class="search">
+    <input id="searchInput" placeholder="Çfarë po kërkon?">
+    <button onclick="searchListings()">Kërko</button>
+  </div>
+</section>
+
+<main>
+  <h2>Kategoritë kryesore</h2>
+  <div class="categories">
+    <div class="category"><div class="emoji">🏠</div><strong>Shtëpi dhe prona</strong></div>
+    <div class="category"><div class="emoji">🚗</div><strong>Makina</strong></div>
+    <div class="category"><div class="emoji">🛋️</div><strong>Mobilie</strong></div>
+    <div class="category"><div class="emoji">🛠️</div><strong>Vegla pune</strong></div>
+    <div class="category"><div class="emoji">🚜</div><strong>Makineri</strong></div>
+    <div class="category"><div class="emoji">📱</div><strong>Telefonë</strong></div>
+    <div class="category"><div class="emoji">💻</div><strong>Elektronikë</strong></div>
+    <div class="category"><div class="emoji">👕</div><strong>Veshje</strong></div>
+    <div class="category"><div class="emoji">📦</div><strong>Të tjera</strong></div>
+  </div>
+
+  <h2>Njoftimet e fundit</h2>
+  <div class="empty" id="results">
+    <p>📢</p>
+    <strong>Nuk ka ende njoftime të publikuara.</strong>
+    <p>Njoftimet e aprovuara do të shfaqen këtu.</p>
+  </div>
+
+  <section id="publiko">
+    <h2>Publiko njoftimin tënd</h2>
+    <p>Publikimi është falas. Çdo njoftim kontrollohet nga administratori.</p>
+    <button class="publish" onclick="alert('Formulari i publikimit do të aktivizohet në hapin tjetër.')">+ Publiko njoftim falas</button>
+  </section>
+</main>
+
+<footer>
+  <strong>ShitjeQira</strong>
+  <p>Platforma shqiptare për shitje dhe qira.</p>
+  <small>© 2026 ShitjeQira</small>
+</footer>
+
+<script>
+function searchListings(){
+ const value=document.getElementById('searchInput').value.trim();
+ if(!value){alert('Shkruaj çfarë dëshiron të kërkosh.');return;}
+ alert('Kërkimi me databazën do të aktivizohet në hapin tjetër.');
+}
+</script>
+</body>
+</html>
