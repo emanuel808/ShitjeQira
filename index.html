@@ -4,574 +4,580 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ShitjeQira - Platforma shqiptare për shitje dhe qira. Publiko falas njoftimin tënd.">
-<meta name="robots" content="index,follow">
-<meta name="google-site-verification" content="aI_TD568ZWOt2SKoSPmcvxRcyNzwLzLSEprCNVB3Eac">
-<title>ShitjeQira | Shit, bli dhe jep me qira</title>
+<meta name="description" content="ShitjeQira – Shit, bli dhe jep me qira në Shqipëri.">
+<meta name="theme-color" content="#173b59">
+<title>ShitjeQira – Shit, bli dhe jep me qira</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--blue:#173b59;--gold:#f4ad43;--bg:#f3f6fa;--green:#168653;--red:#c83e3e}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#1b2c3d}
-header{background:var(--blue);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:800}.logo span{color:var(--gold)}
-button{border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-.gold{background:var(--gold);color:var(--blue)}
-.dark{background:var(--blue);color:white}
-.green{background:var(--green);color:white}
-.red{background:var(--red);color:white}
-.gray{background:#e7edf3;color:#263b50}
-.hero{background:var(--blue);color:white;text-align:center;padding:42px 15px 48px}
-.hero h1{font-size:34px;margin:0 0 12px}
-.hero p{color:#dbe7f0}
-.search{max-width:700px;margin:22px auto 0;background:white;padding:7px;border-radius:10px;display:flex;gap:7px}
-.search input{border:0;min-width:0;flex:1}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d6dee7;border-radius:8px;font:inherit;background:white}
-main{max-width:1120px;margin:auto;padding:22px 15px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#172b42}
+header{background:#173b59;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold}.logo span{color:#f4ad43}
+button{border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.publish{background:#f4ad43;color:#173b59}
+.secondary{background:#e7edf3;color:#173b59}
+.danger{background:#b83232;color:white}
+.hero{background:#173b59;color:white;text-align:center;padding:45px 15px}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero p{color:#dce7ef}
+.search{max-width:720px;margin:22px auto;display:flex;gap:7px;background:white;padding:7px;border-radius:10px}
+.search input{flex:1;min-width:0;border:0;padding:12px;font-size:16px}
+main{max-width:1150px;margin:auto;padding:22px 15px}
 h2{font-size:22px}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.category{background:white;border:2px solid transparent;border-radius:11px;padding:14px 5px;text-align:center;cursor:pointer;box-shadow:0 2px 7px #00000008}
-.category.active{border-color:var(--gold)}
-.category .emoji{font-size:26px}
-.category strong{display:block;font-size:13px;margin-top:6px}
-.filters{display:flex;gap:10px;margin:15px 0;flex-wrap:wrap}
-.filters>*{flex:1;min-width:130px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 9px #0000000c}
-.card img{width:100%;height:175px;object-fit:cover;background:#e8edf2}
-.cardbody{padding:13px}
-.card h3{font-size:17px;margin:8px 0}
-.price{font-size:19px;font-weight:bold;color:var(--blue)}
-.muted{color:#718092;font-size:13px}
-.empty{background:white;padding:25px;text-align:center;border-radius:10px;color:#69798a}
-.formbox,.adminbox{background:white;border-radius:13px;padding:20px;margin-top:30px;box-shadow:0 2px 9px #00000009}
+.category{background:white;padding:16px 5px;border-radius:11px;text-align:center;cursor:pointer;border:2px solid transparent}
+.category.active{border-color:#f4ad43}
+.category .emoji{font-size:27px}.category strong{display:block;font-size:13px;margin-top:7px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.filters select,.filters input{padding:11px;border:1px solid #ccd5df;border-radius:8px;background:white;min-width:130px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #00000010}
+.card img{width:100%;height:180px;object-fit:cover;background:#e9edf1}
+.cardbody{padding:13px}.card h3{margin:0 0 8px;font-size:17px}
+.price{font-size:19px;font-weight:bold;color:#173b59}
+.muted{color:#697989;font-size:13px}
+.empty{background:white;border-radius:12px;padding:25px;text-align:center;color:#66788a}
+section.panel{background:white;padding:18px;border-radius:12px;margin:25px 0}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:14px;font-weight:bold;margin-bottom:6px}
-.full{grid-column:1/-1}
-#message,#loginMessage,#adminMessage{font-weight:bold;margin-top:12px;white-space:pre-wrap}
-#adminArea{display:none}
-.adminbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.adminItem{background:#f6f8fa;padding:14px;border-radius:10px;margin:12px 0;border:1px solid #e3e8ee}
-.adminItem h3{margin:5px 0}
-.adminActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.adminActions button{padding:9px 12px}
-footer{background:var(--blue);color:white;text-align:center;padding:28px;margin-top:35px}
-.hidden{display:none!important}
-@media(min-width:650px){.categories{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:520px){.hero h1{font-size:27px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px;font:inherit;background:white}
+textarea{min-height:100px;resize:vertical}
+small.note{color:#66788a}
+.adminbox{display:none;background:white;border-radius:12px;padding:18px;margin:25px 0}
+.adminrow{border:1px solid #dce3ea;padding:13px;border-radius:10px;margin:10px 0}
+.adminrow button{margin:5px 4px 0 0}
+.status{font-weight:bold;font-size:13px}
+footer{text-align:center;padding:28px;background:#173b59;color:white;margin-top:35px}
+#message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+.success{background:#e0f5e8;color:#176638}
+.error{background:#ffe5e5;color:#a32020}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:26px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">Shitje<span>Qira</span></div>
-  <div style="display:flex;gap:8px">
-    <button class="gold" onclick="goTo('publiko')">+ Publiko falas</button>
-    <button class="gray" onclick="toggleAdmin()">Admin</button>
-  </div>
+  <button class="publish" onclick="document.getElementById('publiko').scrollIntoView({behavior:'smooth'})">+ Publiko falas</button>
 </header>
 
 <section class="hero">
   <h1>Gjej. Shit. Jep me qira.</h1>
-  <p>Platforma shqiptare për njoftime të shitjes dhe qirasë.</p>
+  <p>Gjithçka që kërkon, në një vend.</p>
   <div class="search">
     <input id="searchInput" placeholder="Çfarë po kërkon?">
-    <button class="gold" onclick="renderListings()">Kërko</button>
+    <button class="publish" onclick="loadListings()">Kërko</button>
   </div>
 </section>
 
 <main>
-  <section>
-    <h2>Kategoritë</h2>
-    <div class="categories" id="categories">
-      <div class="empty">Po ngarkohen kategoritë...</div>
-    </div>
-  </section>
+  <h2>Kategoritë</h2>
+  <div class="categories" id="categories"></div>
 
-  <section>
-    <h2>Njoftimet e fundit</h2>
-    <div class="filters">
-      <select id="typeFilter" onchange="renderListings()">
-        <option value="">Shitje dhe qira</option>
-        <option value="shitje">Shitje</option>
-        <option value="qira">Qira</option>
-      </select>
-      <select id="cityFilter" onchange="renderListings()">
-        <option value="">Të gjitha qytetet</option>
-      </select>
-    </div>
-    <div id="results" class="grid">
-      <div class="empty">Po ngarkohen njoftimet...</div>
-    </div>
-  </section>
+  <h2>Njoftimet e fundit</h2>
+  <div class="filters">
+    <select id="typeFilter" onchange="loadListings()">
+      <option value="">Shitje dhe qira</option>
+      <option value="shitje">Në shitje</option>
+      <option value="qira">Me qira</option>
+    </select>
+    <select id="cityFilter" onchange="loadListings()">
+      <option value="">Të gjitha qytetet</option>
+      <option>Tiranë</option><option>Lushnjë</option><option>Fier</option>
+      <option>Berat</option><option>Vlorë</option><option>Durrës</option>
+      <option>Elbasan</option><option>Korçë</option><option>Shkodër</option>
+      <option>Patos</option><option>Gramsh</option><option>Krujë</option>
+      <option>Gjirokastër</option><option>Kukës</option><option>Lezhë</option>
+    </select>
+    <select id="sortFilter" onchange="loadListings()">
+      <option value="new">Më të rejat</option>
+      <option value="low">Çmimi më i ulët</option>
+      <option value="high">Çmimi më i lartë</option>
+    </select>
+  </div>
 
-  <section class="formbox" id="publiko">
-    <h2>Publiko njoftimin tënd falas</h2>
-    <p class="muted">Plotëso të dhënat. Njoftimi do të kontrollohet nga administratori para publikimit.</p>
+  <div id="results" class="grid"></div>
+  <div id="listingMessage" class="empty">Po ngarkohen njoftimet...</div>
+
+  <section class="panel" id="publiko">
+    <h2>Publiko njoftimin tënd</h2>
+    <p class="muted">Publikimi është falas. Njoftimi shfaqet pasi të miratohet nga administratori.</p>
+    <div id="message"></div>
+
     <form id="listingForm">
       <div class="formgrid">
         <div class="field full">
-          <label>Titulli *</label>
-          <input name="title" required maxlength="100" placeholder="P.sh. Apartament 2+1 në Lushnjë">
+          <label>Titulli i njoftimit *</label>
+          <input name="title" required maxlength="100" placeholder="Shembull: Apartament në shitje">
         </div>
-        <div class="field full">
-          <label>Përshkrimi *</label>
-          <textarea name="description" required rows="4" maxlength="5000" placeholder="Përshkruaj njoftimin..."></textarea>
-        </div>
+
         <div class="field">
           <label>Kategoria *</label>
           <select name="category_id" id="categorySelect" required>
             <option value="">Zgjidh kategorinë</option>
           </select>
         </div>
+
         <div class="field">
-          <label>Lloji *</label>
+          <label>Lloji i njoftimit *</label>
           <select name="transaction_type" required>
-            <option value="shitje">Shitje</option>
-            <option value="qira">Qira</option>
+            <option value="shitje">Në shitje</option>
+            <option value="qira">Me qira</option>
           </select>
         </div>
+
         <div class="field">
           <label>Çmimi *</label>
           <input name="price" type="number" min="0" step="0.01" required>
         </div>
+
         <div class="field">
-          <label>Monedha</label>
+          <label>Monedha *</label>
           <select name="currency">
+            <option value="EUR">Euro (€)</option>
             <option value="ALL">Lekë (ALL)</option>
-            <option value="EUR">Euro (EUR)</option>
           </select>
         </div>
+
         <div class="field">
           <label>Gjendja *</label>
           <select name="item_condition" required>
-            <option value="e_re">E re</option>
-            <option value="e_perdorur">E përdorur</option>
-            <option value="nuk_aplikohet">Nuk aplikohet</option>
+            <option value="E re">E re</option>
+            <option value="E përdorur">E përdorur</option>
+            <option value="Si e re">Si e re</option>
+            <option value="Nuk aplikohet">Nuk aplikohet</option>
           </select>
         </div>
+
         <div class="field">
           <label>Mosha (vite)</label>
-          <input name="age_years" type="number" min="0" step="0.1">
+          <input name="age_years" type="number" min="0" step="0.1" placeholder="Opsionale">
         </div>
+
         <div class="field">
           <label>Qyteti *</label>
-          <input name="city" required placeholder="P.sh. Lushnjë">
+          <input name="city" required placeholder="Shembull: Lushnjë">
         </div>
+
         <div class="field">
-          <label>Zona / Adresa</label>
-          <input name="area" placeholder="P.sh. Qendër">
+          <label>Zona / Fshati</label>
+          <input name="area" placeholder="Opsionale">
         </div>
+
         <div class="field full">
-          <label>Telefoni *</label>
-          <input name="phone" type="tel" required placeholder="06XXXXXXXX">
+          <label>Numri i telefonit *</label>
+          <input name="phone" type="tel" required placeholder="06xxxxxxxx">
         </div>
+
         <div class="field full">
-          <label>Fotografitë (maksimumi 10, deri në 5 MB secila)</label>
-          <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <label>Përshkrimi *</label>
+          <textarea name="description" required maxlength="5000" placeholder="Përshkruaj produktin ose pronën..."></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Fotografitë (deri në 10)</label>
+          <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <small class="note">Maksimumi 5 MB për fotografi. Formate JPG, PNG ose WEBP.</small>
+        </div>
+
+        <div class="field full">
+          <button class="publish" id="submitButton" type="submit">Dërgo njoftimin falas</button>
         </div>
       </div>
-      <button class="gold" id="submitBtn" type="submit">Dërgo njoftimin</button>
-      <div id="message" role="status"></div>
     </form>
   </section>
 
-  <section class="adminbox" id="adminArea">
-    <div id="loginArea">
-      <h2>Hyrja e administratorit</h2>
-      <p class="muted">Vetëm administratori mund të menaxhojë njoftimet.</p>
+  <section class="panel">
+    <h2>Administratori</h2>
+    <button class="secondary" onclick="showAdminLogin()">Hyr në panelin Admin</button>
+    <div id="adminLogin" style="display:none;margin-top:15px">
       <form id="loginForm">
         <div class="field">
           <label>Email</label>
-          <input id="adminEmail" type="email" autocomplete="username" required>
+          <input id="adminEmail" type="email" required autocomplete="username">
         </div>
-        <div class="field">
+        <div class="field" style="margin-top:10px">
           <label>Fjalëkalimi</label>
-          <input id="adminPassword" type="password" autocomplete="current-password" required>
+          <input id="adminPassword" type="password" required autocomplete="current-password">
         </div>
-        <button class="dark" type="submit" id="loginBtn">Hyr në panel</button>
+        <button class="publish" style="margin-top:12px">Hyr</button>
       </form>
-      <div id="loginMessage"></div>
     </div>
-
-    <div id="dashboard" class="hidden">
+    <div id="adminPanel" class="adminbox">
       <h2>Paneli i administratorit</h2>
-      <p id="adminWelcome" class="muted"></p>
-      <div class="adminbar">
-        <button class="gold" onclick="loadAdminListings()">Të gjitha njoftimet</button>
-        <button class="gray" onclick="loadAdminListings('pending')">Në pritje</button>
-        <button class="gray" onclick="loadAdminListings('approved')">Të miratuara</button>
-        <button class="gray" onclick="loadAdminListings('rejected')">Të refuzuara</button>
-        <button class="red" onclick="logoutAdmin()">Dil</button>
+      <button class="secondary" onclick="loadAdminListings()">Rifresko listën</button>
+      <button class="danger" onclick="logout()">Dil</button>
+      <div class="filters">
+        <select id="adminStatus" onchange="loadAdminListings()">
+          <option value="pending">Në pritje</option>
+          <option value="approved">Të aprovuara</option>
+          <option value="rejected">Të refuzuara</option>
+          <option value="">Të gjitha</option>
+        </select>
       </div>
-      <div id="adminMessage"></div>
-      <div id="adminListings"></div>
+      <div id="adminResults"></div>
     </div>
   </section>
 </main>
 
 <footer>
   <strong>ShitjeQira</strong>
-  <p>Shit, bli dhe jep me qira në Shqipëri.</p>
+  <p>Platforma shqiptare për shitje dhe qira.</p>
   <small>© 2026 ShitjeQira</small>
 </footer>
 
 <script>
 const SUPABASE_URL = "https://jzvorizngmnccycdnege.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_CZS6D3MEtbh0AmNpGSbAZA_8ogjU0AU";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 let categories = [];
-let listings = [];
 let selectedCategory = "";
-let adminUser = null;
 
-const icons = {
-  "shtepi-prona":"🏠","makina":"🚗","mobilie":"🛋️",
-  "vegla-pune":"🛠️","makineri":"🚜","telefona":"📱",
-  "elektronike":"💻","veshje":"👕","te-tjera":"📦"
-};
-
-function goTo(id){
-  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+function showMessage(text, type="error") {
+  const el = document.getElementById("message");
+  el.textContent = text;
+  el.className = type;
+  el.style.display = "block";
 }
 
-function toggleAdmin(){
-  const area = document.getElementById("adminArea");
-  area.style.display = area.style.display==="block" ? "none" : "block";
-  area.scrollIntoView({behavior:"smooth"});
-}
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+  })[c]);
 }
 
-function formatPrice(price,currency){
-  return new Intl.NumberFormat("sq-AL",{maximumFractionDigits:2}).format(price) +
-    (currency==="EUR" ? " €" : " Lekë");
-}
-
-async function loadCategories(){
+async function loadCategories() {
   const {data,error} = await db.from("categories")
-    .select("id,name,slug,is_active")
+    .select("id,name,icon")
     .eq("is_active",true)
     .order("name");
 
-  if(error){
+  if(error) {
     document.getElementById("categories").innerHTML =
-      '<div class="empty">Gabim gjatë ngarkimit të kategorive.</div>';
+      '<div class="empty">Nuk u ngarkuan kategoritë.</div>';
     return;
   }
 
   categories = data || [];
-  document.getElementById("categories").innerHTML = categories.map(c=>`
-    <div class="category" data-id="${c.id}" onclick="selectCategory('${c.id}')">
-      <div class="emoji">${icons[c.slug] || "📦"}</div>
+
+  document.getElementById("categories").innerHTML = categories.map(c => `
+    <div class="category ${selectedCategory===c.id?"active":""}"
+         onclick="chooseCategory('${c.id}')">
+      <div class="emoji">${escapeHTML(c.icon || "📦")}</div>
       <strong>${escapeHTML(c.name)}</strong>
     </div>
   `).join("");
 
   document.getElementById("categorySelect").innerHTML =
     '<option value="">Zgjidh kategorinë</option>' +
-    categories.map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
+    categories.map(c =>
+      `<option value="${c.id}">${escapeHTML(c.name)}</option>`
+    ).join("");
 }
 
-function selectCategory(id){
+function chooseCategory(id) {
   selectedCategory = selectedCategory===id ? "" : id;
-  document.querySelectorAll(".category").forEach(el=>{
-    el.classList.toggle("active",el.dataset.id===selectedCategory);
-  });
-  renderListings();
+  document.getElementById("categorySelect").value = selectedCategory;
+  loadCategories();
+  loadListings();
 }
 
-async function loadListings(){
-  const {data,error} = await db.from("listings")
-    .select("id,title,description,transaction_type,price,currency,item_condition,city,area,phone,attributes,created_at,category_id")
+async function loadListings() {
+  const results = document.getElementById("results");
+  const message = document.getElementById("listingMessage");
+  results.innerHTML = "";
+  message.style.display = "block";
+  message.textContent = "Po ngarkohen njoftimet...";
+
+  let query = db.from("listings")
+    .select("id,title,description,price,currency,city,area,phone,transaction_type,item_condition,created_at,attributes,category_id")
     .eq("status","approved")
-    .not("published_at","is",null)
-    .order("created_at",{ascending:false});
+    .not("published_at","is",null);
 
-  if(error){
-    document.getElementById("results").innerHTML =
-      '<div class="empty">Nuk u ngarkuan njoftimet. Provo përsëri.</div>';
-    return;
-  }
-
-  listings = data || [];
-  const cities = [...new Set(listings.map(x=>x.city).filter(Boolean))].sort();
-  document.getElementById("cityFilter").innerHTML =
-    '<option value="">Të gjitha qytetet</option>' +
-    cities.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
-  renderListings();
-}
-
-function renderListings(){
-  const term = document.getElementById("searchInput").value.toLowerCase().trim();
+  const search = document.getElementById("searchInput").value.trim();
   const type = document.getElementById("typeFilter").value;
   const city = document.getElementById("cityFilter").value;
+  const sort = document.getElementById("sortFilter").value;
 
-  const filtered = listings.filter(x=>{
-    const searchable = `${x.title} ${x.description} ${x.city} ${x.area || ""}`.toLowerCase();
-    return (!term || searchable.includes(term)) &&
-      (!type || x.transaction_type===type) &&
-      (!city || x.city===city) &&
-      (!selectedCategory || x.category_id===selectedCategory);
-  });
+  if(search) query = query.or(
+    `title.ilike.%${search.replace(/[,().]/g," ")}%,description.ilike.%${search.replace(/[,().]/g," ")}%`
+  );
+  if(type) query = query.eq("transaction_type",type);
+  if(city) query = query.eq("city",city);
+  if(selectedCategory) query = query.eq("category_id",selectedCategory);
 
-  const results = document.getElementById("results");
-  if(!filtered.length){
-    results.className="";
-    results.innerHTML='<div class="empty">Nuk ka njoftime të publikuara në këtë kategori.</div>';
+  if(sort==="low") query = query.order("price",{ascending:true});
+  else if(sort==="high") query = query.order("price",{ascending:false});
+  else query = query.order("published_at",{ascending:false});
+
+  const {data,error} = await query.limit(60);
+
+  if(error) {
+    message.textContent = "Nuk mund të ngarkohen njoftimet. Provo përsëri.";
     return;
   }
 
-  results.className="grid";
-  results.innerHTML=filtered.map(x=>{
-    const images = x.attributes && Array.isArray(x.attributes.images) ? x.attributes.images : [];
-    const image = images[0] || "";
-    const category = categories.find(c=>c.id===x.category_id);
-    const phoneDigits = String(x.phone || "").replace(/\D/g,"");
-    return `<article class="card">
-      ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(x.title)}">` :
-        '<div style="height:175px;display:grid;place-items:center;background:#e8edf2;font-size:45px">📦</div>'}
-      <div class="cardbody">
-        <div class="muted">${escapeHTML(category ? category.name : "Njoftim")} · ${x.transaction_type==="qira"?"Qira":"Shitje"}</div>
-        <h3>${escapeHTML(x.title)}</h3>
-        <div class="price">${formatPrice(x.price,x.currency)}</div>
-        <p class="muted">📍 ${escapeHTML(x.city)}${x.area ? ", "+escapeHTML(x.area) : ""}</p>
-        <p>${escapeHTML((x.description || "").slice(0,130))}${x.description && x.description.length>130?"…":""}</p>
-        <a href="https://wa.me/${phoneDigits}" target="_blank" rel="noopener">
-          <button class="green" style="width:100%">Kontakto në WhatsApp</button>
-        </a>
-        <p class="muted">Tel: ${escapeHTML(x.phone)}</p>
-      </div>
-    </article>`;
+  if(!data || data.length===0) {
+    message.textContent = "Nuk ka ende njoftime të publikuara.";
+    return;
+  }
+
+  message.style.display = "none";
+
+  results.innerHTML = data.map(item => {
+    const images = item.attributes?.images || [];
+    const photo = images.length ? images[0] : "";
+    const phone = String(item.phone || "").replace(/[^\d+]/g,"");
+    return `
+      <article class="card">
+        ${photo ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(item.title)}">` :
+          `<div style="height:180px;display:grid;place-items:center;background:#e9edf1;font-size:45px">📦</div>`}
+        <div class="cardbody">
+          <h3>${escapeHTML(item.title)}</h3>
+          <div class="price">${Number(item.price).toLocaleString("sq-AL")} ${escapeHTML(item.currency)}</div>
+          <p class="muted">${escapeHTML(item.city)} ${item.area ? "· "+escapeHTML(item.area):""}</p>
+          <p>${escapeHTML((item.description || "").slice(0,130))}</p>
+          <a href="https://wa.me/${phone.replace(/^\+/,"")}" target="_blank" rel="noopener">
+            <button class="publish">Kontakto në WhatsApp</button>
+          </a>
+          <a href="tel:${phone}"><button class="secondary">Telefono</button></a>
+        </div>
+      </article>`;
   }).join("");
 }
 
 document.getElementById("listingForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const form=e.target;
-  const button=document.getElementById("submitBtn");
-  const message=document.getElementById("message");
-  const fd=new FormData(form);
-  const files=Array.from(document.getElementById("photos").files || []);
+  const button = document.getElementById("submitButton");
+  button.disabled = true;
+  button.textContent = "Po dërgohet...";
+  document.getElementById("message").style.display = "none";
 
-  if(files.length>10){
-    message.textContent="Mund të ngarkosh maksimumi 10 fotografi.";
-    return;
-  }
-  if(files.some(f=>f.size>5*1024*1024)){
-    message.textContent="Çdo fotografi duhet të jetë maksimumi 5 MB.";
-    return;
-  }
-  if(files.some(f=>!["image/jpeg","image/png","image/webp"].includes(f.type))){
-    message.textContent="Lejohen vetëm JPG, PNG dhe WEBP.";
-    return;
-  }
+  try {
+    const form = new FormData(e.target);
+    const files = Array.from(document.getElementById("photos").files || []);
 
-  button.disabled=true;
-  button.textContent="Po dërgohet...";
-  message.textContent="Po ngarkohen të dhënat dhe fotografitë...";
+    if(files.length>10) throw new Error("Mund të ngarkosh maksimumi 10 fotografi.");
+    for(const file of files) {
+      if(file.size>5*1024*1024) throw new Error("Çdo fotografi duhet të jetë maksimumi 5 MB.");
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type))
+        throw new Error("Lejohen vetëm fotografi JPG, PNG ose WEBP.");
+    }
 
-  try{
-    const imageUrls=[];
-    for(const file of files){
-      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const path=crypto.randomUUID()+"-"+safeName;
-      const {error:uploadError}=await db.storage.from("listing-images").upload(path,file,{
-        cacheControl:"3600",upsert:false,contentType:file.type
-      });
-      if(uploadError) throw uploadError;
-      const {data:urlData}=db.storage.from("listing-images").getPublicUrl(path);
+    const imageUrls = [];
+
+    for(const file of files) {
+      const ext = file.name.split(".").pop().toLowerCase();
+      const path = `${crypto.randomUUID()}.${ext}`;
+      const {error:uploadError} = await db.storage
+        .from("listing-images")
+        .upload(path,file,{contentType:file.type,upsert:false});
+
+      if(uploadError) throw new Error("Gabim gjatë ngarkimit të fotografisë: "+uploadError.message);
+
+      const {data:urlData} = db.storage
+        .from("listing-images")
+        .getPublicUrl(path);
+
       imageUrls.push(urlData.publicUrl);
     }
 
-    const age=fd.get("age_years");
-    const record={
-      title:fd.get("title").trim(),
-      description:fd.get("description").trim(),
-      category_id:fd.get("category_id"),
-      transaction_type:fd.get("transaction_type"),
-      price:Number(fd.get("price")),
-      currency:fd.get("currency"),
-      item_condition:fd.get("item_condition"),
+    const age = form.get("age_years");
+    const record = {
+      title:form.get("title").trim(),
+      description:form.get("description").trim(),
+      category_id:form.get("category_id"),
+      transaction_type:form.get("transaction_type"),
+      price:Number(form.get("price")),
+      currency:form.get("currency"),
+      item_condition:form.get("item_condition"),
       age_years:age ? Number(age) : null,
-      city:fd.get("city").trim(),
-      area:fd.get("area").trim() || null,
-      phone:fd.get("phone").trim(),
+      city:form.get("city").trim(),
+      area:form.get("area").trim() || null,
+      phone:form.get("phone").trim(),
       attributes:{images:imageUrls},
       status:"pending",
       published_at:null,
       is_featured:false
     };
 
-    const {error}=await db.from("listings").insert(record);
-    if(error) throw error;
+    if(!record.title || !record.description || !record.city || !record.phone ||
+       !record.category_id || !Number.isFinite(record.price) || record.price<0)
+      throw new Error("Kontrollo fushat e detyrueshme.");
 
-    message.textContent="Njoftimi u dërgua me sukses! Do të shfaqet pasi të miratohet nga administratori.";
-    form.reset();
-  }catch(error){
-    console.error(error);
-    message.textContent="Gabim gjatë dërgimit: "+(error.message || "Provo përsëri.");
-  }finally{
-    button.disabled=false;
-    button.textContent="Dërgo njoftimin";
+    const {error} = await db.from("listings").insert(record);
+
+    if(error) throw new Error(error.message);
+
+    e.target.reset();
+    showMessage("Njoftimi u dërgua me sukses! Do të shfaqet pasi të aprovohet nga administratori.","success");
+  } catch(err) {
+    console.error("Gabim publikimi:",err);
+    showMessage("Gabim gjatë dërgimit: "+(err.message || "Provo përsëri."));
+  } finally {
+    button.disabled = false;
+    button.textContent = "Dërgo njoftimin falas";
   }
 });
+
+function showAdminLogin() {
+  document.getElementById("adminLogin").style.display = "block";
+}
+
+async function verifyAdmin(user) {
+  return user?.app_metadata?.role === "admin";
+}
+
+async function openAdmin(user) {
+  if(!await verifyAdmin(user)) {
+    alert("Kjo llogari nuk ka të drejtë administratori.");
+    return;
+  }
+  document.getElementById("adminLogin").style.display = "none";
+  document.getElementById("adminPanel").style.display = "block";
+  await loadAdminListings();
+}
 
 document.getElementById("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const btn=document.getElementById("loginBtn");
-  const msg=document.getElementById("loginMessage");
-  btn.disabled=true;
-  msg.textContent="Po kontrollohen të dhënat...";
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
 
-  const email=document.getElementById("adminEmail").value.trim();
-  const password=document.getElementById("adminPassword").value;
+  const {data,error} = await db.auth.signInWithPassword({email,password});
 
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  btn.disabled=false;
-
-  if(error){
-    msg.textContent="Hyrja dështoi: "+error.message;
+  if(error) {
+    alert("Gabim gjatë hyrjes: "+error.message);
     return;
   }
-
-  if(data.user?.app_metadata?.role!=="admin"){
-    await db.auth.signOut();
-    msg.textContent="Kjo llogari nuk ka të drejta administratori.";
-    return;
-  }
-
-  adminUser=data.user;
-  showDashboard();
+  await openAdmin(data.user);
 });
 
-async function checkAdminSession(){
-  const {data}=await db.auth.getSession();
-  const user=data.session?.user;
-  if(user && user.app_metadata?.role==="admin"){
-    adminUser=user;
-    showDashboard();
-  }
-}
+async function loadAdminListings() {
+  const target = document.getElementById("adminResults");
+  target.innerHTML = "Po ngarkohen njoftimet...";
 
-function showDashboard(){
-  document.getElementById("loginArea").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("adminWelcome").textContent="I kyçur si: "+(adminUser.email || "Administrator");
-  loadAdminListings();
-}
-
-async function logoutAdmin(){
-  await db.auth.signOut();
-  adminUser=null;
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("loginArea").classList.remove("hidden");
-  document.getElementById("loginForm").reset();
-  document.getElementById("loginMessage").textContent="U çkyçe me sukses.";
-}
-
-async function loadAdminListings(status=""){
-  const box=document.getElementById("adminListings");
-  const msg=document.getElementById("adminMessage");
-  box.innerHTML='<div class="empty">Po ngarkohen njoftimet...</div>';
-  msg.textContent="";
-
-  let query=db.from("listings").select("*").order("created_at",{ascending:false});
-  if(status) query=query.eq("status",status);
-
-  const {data,error}=await query;
-  if(error){
-    box.innerHTML='<div class="empty">Nuk u lexuan njoftimet: '+escapeHTML(error.message)+'</div>';
+  const {data:userData} = await db.auth.getUser();
+  if(!await verifyAdmin(userData.user)) {
+    target.textContent = "Nuk ke të drejtë administratori.";
     return;
   }
 
-  if(!data || !data.length){
-    box.innerHTML='<div class="empty">Nuk ka njoftime në këtë listë.</div>';
+  const status = document.getElementById("adminStatus").value;
+  let query = db.from("listings")
+    .select("*")
+    .order("created_at",{ascending:false})
+    .limit(100);
+
+  if(status) query = query.eq("status",status);
+
+  const {data,error} = await query;
+
+  if(error) {
+    target.textContent = "Gabim gjatë leximit: "+error.message;
     return;
   }
 
-  box.innerHTML=data.map(x=>{
-    const statusText=x.status==="pending"?"Në pritje":x.status==="approved"?"Miratuar":x.status==="rejected"?"Refuzuar":x.status;
-    const cat=categories.find(c=>c.id===x.category_id);
-    return `<div class="adminItem">
-      <div class="muted">${escapeHTML(statusText)} · ${escapeHTML(cat ? cat.name : "Pa kategori")}</div>
-      <h3>${escapeHTML(x.title)}</h3>
-      <strong>${formatPrice(x.price,x.currency)}</strong>
-      <p>${escapeHTML(x.description)}</p>
-      <p class="muted">📍 ${escapeHTML(x.city)} ${x.area ? "· "+escapeHTML(x.area) : ""} · Tel: ${escapeHTML(x.phone)}</p>
-      <div class="adminActions">
-        ${x.status!=="approved"?`<button class="green" onclick="approveListing('${x.id}')">Mirato</button>`:""}
-        ${x.status!=="rejected"?`<button class="gray" onclick="rejectListing('${x.id}')">Refuzo</button>`:""}
-        <button class="dark" onclick="editListing('${x.id}')">Ndrysho</button>
-        <button class="red" onclick="deleteListing('${x.id}')">Fshi</button>
-      </div>
-    </div>`;
-  }).join("");
+  if(!data || data.length===0) {
+    target.innerHTML = '<div class="empty">Nuk ka njoftime në këtë kategori.</div>';
+    return;
+  }
+
+  target.innerHTML = data.map(item=>`
+    <div class="adminrow">
+      <strong>${escapeHTML(item.title)}</strong>
+      <p>${escapeHTML(item.city)} · ${Number(item.price).toLocaleString("sq-AL")} ${escapeHTML(item.currency)}</p>
+      <p class="status">Statusi: ${escapeHTML(item.status)}</p>
+      <p class="muted">${escapeHTML(item.phone)}</p>
+      <button class="publish" onclick="approveListing('${item.id}')">Aprovo</button>
+      <button class="secondary" onclick="editListing('${item.id}')">Ndrysho</button>
+      <button class="secondary" onclick="rejectListing('${item.id}')">Refuzo</button>
+      <button class="danger" onclick="deleteListing('${item.id}')">Fshi</button>
+    </div>
+  `).join("");
 }
 
-async function approveListing(id){
-  const {error}=await db.from("listings").update({
-    status:"approved",
-    published_at:new Date().toISOString()
-  }).eq("id",id);
-  if(error){alert("Gabim gjatë miratimit: "+error.message);return;}
-  document.getElementById("adminMessage").textContent="Njoftimi u miratua.";
-  loadAdminListings();
-  loadListings();
+async function updateListing(id,changes) {
+  const {error} = await db.from("listings").update(changes).eq("id",id);
+  if(error) {
+    alert("Gabim gjatë ndryshimit: "+error.message);
+    return false;
+  }
+  await loadAdminListings();
+  await loadListings();
+  return true;
 }
 
-async function rejectListing(id){
-  if(!confirm("A dëshiron ta refuzosh këtë njoftim?")) return;
-  const {error}=await db.from("listings").update({
-    status:"rejected",
-    published_at:null
-  }).eq("id",id);
-  if(error){alert("Gabim gjatë refuzimit: "+error.message);return;}
-  document.getElementById("adminMessage").textContent="Njoftimi u refuzua.";
-  loadAdminListings();
+async function approveListing(id) {
+  if(!confirm("Ta aprovojmë këtë njoftim?")) return;
+  await updateListing(id,{status:"approved",published_at:new Date().toISOString()});
 }
 
-async function editListing(id){
-  const {data,error}=await db.from("listings").select("*").eq("id",id).single();
-  if(error){alert("Nuk u hap njoftimi: "+error.message);return;}
+async function rejectListing(id) {
+  if(!confirm("Ta refuzojmë këtë njoftim?")) return;
+  await updateListing(id,{status:"rejected",published_at:null});
+}
 
-  const title=prompt("Titulli i ri:",data.title);
+async function editListing(id) {
+  const {data,error} = await db.from("listings").select("*").eq("id",id).single();
+  if(error) { alert(error.message); return; }
+
+  const title = prompt("Titulli i ri:",data.title);
   if(title===null) return;
-  const price=prompt("Çmimi i ri:",data.price);
-  if(price===null) return;
-  const description=prompt("Përshkrimi i ri:",data.description);
+  const priceText = prompt("Çmimi i ri:",data.price);
+  if(priceText===null) return;
+  const description = prompt("Përshkrimi i ri:",data.description);
   if(description===null) return;
 
-  const {error:updateError}=await db.from("listings").update({
-    title:title.trim(),
-    price:Number(price),
-    description:description.trim()
-  }).eq("id",id);
+  const price = Number(priceText);
+  if(!title.trim() || !Number.isFinite(price) || price<0) {
+    alert("Titulli ose çmimi nuk është i vlefshëm.");
+    return;
+  }
 
-  if(updateError){alert("Gabim gjatë ndryshimit: "+updateError.message);return;}
-  alert("Njoftimi u ndryshua.");
-  loadAdminListings();
-  loadListings();
+  await updateListing(id,{title:title.trim(),price,description:description.trim()});
 }
 
-async function deleteListing(id){
-  if(!confirm("A je i sigurt që dëshiron ta fshish këtë njoftim?")) return;
-  const {error}=await db.from("listings").delete().eq("id",id);
-  if(error){alert("Gabim gjatë fshirjes: "+error.message);return;}
-  alert("Njoftimi u fshi.");
-  loadAdminListings();
-  loadListings();
+async function deleteListing(id) {
+  if(!confirm("Je i sigurt që dëshiron ta fshish këtë njoftim?")) return;
+  const {error} = await db.from("listings").delete().eq("id",id);
+  if(error) {
+    alert("Gabim gjatë fshirjes: "+error.message);
+    return;
+  }
+  await loadAdminListings();
+  await loadListings();
 }
 
-loadCategories().then(()=>loadListings());
-checkAdminSession();
+async function logout() {
+  await db.auth.signOut();
+  document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("adminLogin").style.display = "none";
+  alert("Dole nga paneli.");
+}
+
+async function checkAdminSession() {
+  const {data} = await db.auth.getSession();
+  if(data.session && await verifyAdmin(data.session.user)) {
+    await openAdmin(data.session.user);
+  }
+}
+
+async function init() {
+  await loadCategories();
+  await loadListings();
+  await checkAdminSession();
+}
+
+init();
 </script>
 </body>
 </html>
